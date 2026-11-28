@@ -15,10 +15,10 @@
 
 | No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
 |---|---|---|---|---|---|---|
-| 1 | Lulu Waskito Adi | [H1H024001] | Shift A | [A] | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
-| 2 | [Ghozi itmam aldani] | [H1H024004] | [Shift Awal] | [A] | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
-| 3 | [Diva Syahita Mawarni] | [H1H024015] | [B] | [A] | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
-| 4 | [Nama Lengkap] | [H1H024024] | [Shift Awal] | [A] | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
+| 1 | Lulu Waskito Adi | H1H024001 | Shift A | A | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
+| 2 | Ghozi itmam aldani | H1H024004 | [Shift Awal] | A | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
+| 3 | Diva Syahita Mawarni | H1H024015 | B | A | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
+| 4 | Nama Lengkap | H1H024024 | [Shift Awal] | A | [Jobdesk / Kontribusi] | [YouTube/Drive](https://...) |
 
 ---
 
