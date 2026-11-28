@@ -657,7 +657,9 @@ async function detailPet(id) {
 }
 
 function typeModal(x = {}) {
-  return modal(x.id ? 'Ubah Jenis Hewan' : 'Tambah Jenis Hewan', field('Nama jenis', 'nama_jenis', 'text', x.nama_jenis || '') + `<div class="field"><label>Deskripsi</label><textarea name="deskripsi">${esc(x.deskripsi || '')}</textarea></div>`,
+  // Maskot di kepala modal agar konsisten dengan gaya stiker halaman lain.
+  const mascot = `<div class="modal-mascot">${i3('paw_prints', 56, 'float')}<b>${x.id ? 'Perbarui kategori hewan' : 'Kategori baru untuk klinik'}</b><small>Misal: Kucing, Anjing, Kelinci, Burung.</small></div>`;
+  return modal(x.id ? 'Ubah Jenis Hewan' : 'Tambah Jenis Hewan', mascot + field('Nama jenis', 'nama_jenis', 'text', x.nama_jenis || '') + `<div class="field"><label>Deskripsi</label><textarea name="deskripsi">${esc(x.deskripsi || '')}</textarea></div>`,
     async (v) => api('/jenis-hewan' + (x.id ? '/' + x.id : ''), { method: x.id ? 'PUT' : 'POST', body: JSON.stringify(v) }), 'Simpan', { success: x.id ? 'Jenis hewan diperbarui.' : 'Jenis hewan ditambahkan.' });
 }
 

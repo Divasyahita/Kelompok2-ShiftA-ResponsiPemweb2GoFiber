@@ -292,6 +292,10 @@ tr[hidden]{display:none}
 .modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:var(--bw) dashed var(--line);position:sticky;bottom:0;background:var(--card)}
 .modal-foot.center{justify-content:center;border:0;padding:6px 22px 22px;position:static}
 .confirm-body{padding:26px 24px 12px;display:grid;justify-items:center;gap:6px}
+.modal-mascot{display:grid;justify-items:center;text-align:center;gap:3px;padding:2px 0}
+.modal-mascot b,.modal-mascot small{display:block}
+.modal-mascot b{font:700 15px var(--font-head);color:var(--ink)}
+.modal-mascot small{color:var(--ink-2);font-size:12.5px}
 .confirm-body h3{font-size:18px;margin:8px 0 0}
 .confirm-body p{margin:0;color:var(--ink-2);max-width:32ch}
 .detail-hero{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;margin-bottom:14px;border:var(--bw) solid var(--ink)}
