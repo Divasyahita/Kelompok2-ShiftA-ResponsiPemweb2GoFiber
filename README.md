@@ -1,4 +1,4 @@
-# PetCare — Manajemen Hewan Peliharaan
+# PetCare - Manajemen Hewan Peliharaan
 
 Go Fiber v3 + GORM + validator + JWT (golang-jwt v5) + bcrypt. Frontend HTML/CSS/JS dilayani langsung oleh Fiber dari folder `web/` (satu layanan, satu deploy, tanpa masalah CORS).
 
