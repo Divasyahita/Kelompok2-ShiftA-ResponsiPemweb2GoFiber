@@ -55,9 +55,10 @@ const SPECIES = [
 const spec = (n) => { const s = SPECIES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'paw_prints', t: '#fff3cf' }; };
 const petImg = (jenis, s = 40, c = '') => i3(spec(jenis).f, s, c);
 const SERVICES = [
-  [/mandi|grooming|spa/i, 'bathtub', '#dcefff'], [/vaksin|suntik|imun/i, 'syringe', '#ffe3ee'],
-  [/periksa|konsul|kesehatan|dokter|check/i, 'stethoscope', '#dff5ee'], [/kuku|gunting|potong|cukur|trim/i, 'scissors', '#fdf0c9'],
-  [/obat|terapi/i, 'pill', '#f1e6ff'], [/inap|hotel|rawat|boarding|titip/i, 'hospital', '#ffe8d6'],
+  [/mandi|grooming|spa|pembersihan/i, 'bathtub', '#dcefff'], [/nutrisi|makan/i, 'bone', '#ffe0cc'],
+  [/vaksin|suntik|imun/i, 'syringe', '#ffe3ee'],
+  [/pemeriksaan|periksa|konsul|kesehatan|dokter|check/i, 'stethoscope', '#dff5ee'], [/kuku|gunting|potong|cukur|trim/i, 'scissors', '#fdf0c9'],
+  [/obat|terapi|cacing/i, 'pill', '#f1e6ff'], [/inap|hotel|rawat|boarding|penitip/i, 'hospital', '#ffe8d6'],
 ];
 const svc = (n) => { const s = SERVICES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'sparkles', t: '#fff3cf' }; };
 
