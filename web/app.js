@@ -52,14 +52,14 @@ const SPECIES = [
   [/kura|turtle|penyu/i, 'turtle', '#e0f5dc'], [/landak|hedgehog/i, 'hedgehog', '#f1e6da'],
   [/kuda|horse/i, 'horse_face', '#f4e5d5'], [/rubah|fox/i, 'fox', '#ffe6d2'],
 ];
-const spec = (n) => { const s = SPECIES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'paw_prints', t: '#efe9ff' }; };
+const spec = (n) => { const s = SPECIES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'paw_prints', t: '#fff3cf' }; };
 const petImg = (jenis, s = 40, c = '') => i3(spec(jenis).f, s, c);
 const SERVICES = [
   [/mandi|grooming|spa/i, 'bathtub', '#dcefff'], [/vaksin|suntik|imun/i, 'syringe', '#ffe3ee'],
   [/periksa|konsul|kesehatan|dokter|check/i, 'stethoscope', '#dff5ee'], [/kuku|gunting|potong|cukur|trim/i, 'scissors', '#fdf0c9'],
   [/obat|terapi/i, 'pill', '#f1e6ff'], [/inap|hotel|rawat|boarding|titip/i, 'hospital', '#ffe8d6'],
 ];
-const svc = (n) => { const s = SERVICES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'sparkles', t: '#efe9ff' }; };
+const svc = (n) => { const s = SERVICES.find((x) => x[0].test(n || '')); return s ? { f: s[1], t: s[2] } : { f: 'sparkles', t: '#fff3cf' }; };
 
 /* ---------- Toast, modal, konfirmasi ---------- */
 function toast(msg, err = false) {
@@ -559,7 +559,7 @@ function authView(register = false) {
       <h2>${register ? 'Buat akun pelanggan' : 'Selamat datang kembali'}</h2><p>${register ? 'Daftar untuk mulai menggunakan layanan PetCare.' : 'Masuk ke akun PetCare Anda.'}</p>
       <form id="auth-form">${register ? `<div class="field"><label for="a-nama">Nama lengkap</label><input id="a-nama" name="nama" autocomplete="name" required></div>` : ''}
         <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="a-pw">Kata sandi</label><div class="pw"><input id="a-pw" name="password" type="password" minlength="6" autocomplete="${register ? 'new-password' : 'current-password'}" required><button type="button" id="pw-toggle" aria-label="Tampilkan kata sandi">${icon('eye')}</button></div></div>
+        <div class="field"><label for="a-pw">Kata sandi</label><div class="pw"><input id="a-pw" name="password" type="password" minlength="8" autocomplete="${register ? 'new-password' : 'current-password'}" required><button type="button" id="pw-toggle" aria-label="Tampilkan kata sandi">${icon('eye')}</button></div></div>
         <button class="btn auth-submit" type="submit">${register ? 'Daftar' : 'Masuk'} ${icon('arrow-right')}</button></form>
       <p class="auth-switch">${register ? 'Sudah punya akun?' : 'Belum punya akun?'} <span class="link" id="switch-auth" role="button" tabindex="0">${register ? 'Masuk' : 'Daftar sekarang'}</span></p></div></section></div>`;
   icons();
@@ -576,7 +576,7 @@ function authView(register = false) {
       else { const r = await api('/auth/login', { method: 'POST', body: JSON.stringify(v) }); toast('Selamat datang kembali!'); setSession(r.data); }
     } catch (x) { toast(x.message, true); btn.disabled = false; btn.innerHTML = old; icons(); }
   };
-  probe('/assets/login-pet.jpg', () => { const a = $('#auth-art'); if (!a) return; $('.auth-photo', a).style.backgroundImage = 'linear-gradient(rgba(70,45,150,.55),rgba(50,30,120,.8)),url(/assets/login-pet.jpg)'; a.classList.add('has-photo'); });
+  probe('/assets/login-pet.jpg', () => { const a = $('#auth-art'); if (!a) return; $('.auth-photo', a).style.backgroundImage = 'url(/assets/login-pet.jpg)'; a.classList.add('has-photo'); });
   window.scrollTo(0, 0);
 }
 
@@ -730,7 +730,7 @@ async function action(a, id, el) {
   if (a === 'edit-type') return typeModal(state.cache.jenis.find((x) => x.id == id));
   if (a === 'detail-booking') return detailBooking(id);
   if (a === 'add-customer') {
-    return modal('Tambah Pelanggan', field('Nama pelanggan', 'nama') + field('Email', 'email', 'email') + field('Password awal', 'password', 'password', '', true, 'minlength="6"') + field('Telepon', 'telepon', 'tel', '', false) + `<div class="field"><label>Alamat</label><textarea name="alamat"></textarea></div>`, async (v) => api('/pelanggan', { method: 'POST', body: JSON.stringify(v) }), 'Simpan', { success: 'Pelanggan ditambahkan.' });
+    return modal('Tambah Pelanggan', field('Nama pelanggan', 'nama') + field('Email', 'email', 'email') + field('Password awal', 'password', 'password', '', true, 'minlength="8"') + field('Telepon', 'telepon', 'tel', '', false) + `<div class="field"><label>Alamat</label><textarea name="alamat"></textarea></div>`, async (v) => api('/pelanggan', { method: 'POST', body: JSON.stringify(v) }), 'Simpan', { success: 'Pelanggan ditambahkan.' });
   }
   if (a === 'add-type') return typeModal();
   if (a === 'booking-status') {
