@@ -18,7 +18,7 @@
 | 1 | Lulu Waskito Adi | H1H024001 | Shift A | A | xxxxxxxxxxxxxxxxxxxxxx  | [YouTube/Drive](https://...) |
 | 2 | Ghozi Itmam Aldani | H1H024004 | [Isi Shift] | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
 | 3 | Diva Syahita Mawarni | H1H024015 | B | A | Mxxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
-| 4 | Nesa Dwi Cahyani | H1H024024 | [Isi Shift] | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
+| 4 | Nesa Dwi Cahyani | H1H024024 | Shift A | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
 
 **Kontribusi bersama:** Integrasi frontend dan backend, dashboard, pengujian aplikasi, serta deployment.
 
@@ -187,7 +187,7 @@ Aplikasi menyediakan akun demo melalui seeder apabila `SEED_DEMO=true`.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin Demo | `Admin demo	admin-demo@petcare.local` | `DemoAdmin123` |
+| Admin Demo | `admin-demo@petcare.local` | `DemoAdmin123` |
 | Pelanggan | Registrasi melalui halaman aplikasi | Password sesuai saat registrasi |
 | Pelanggan Demo | diva@gmail.com | kucing123 |
 
@@ -289,7 +289,7 @@ http://localhost:3000
 
 ### 7. Alternatif Menggunakan SQLite
 
-Untuk menjalankan aplikasi tanpa SQLite, ubah konfigurasi database menjadi:
+Untuk menjalankan aplikasi tanpa MySQL, ubah konfigurasi database menjadi:
 
 ```env
 DB_DRIVER=sqlite
