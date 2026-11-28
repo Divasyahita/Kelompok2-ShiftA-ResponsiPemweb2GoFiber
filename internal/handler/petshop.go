@@ -49,7 +49,7 @@ func (h *Handler) TambahPelanggan(c fiber.Ctx) error {
 	var x struct {
 		Nama     string `json:"nama" validate:"required,max=100"`
 		Email    string `json:"email" validate:"required,email,max=150"`
-		Password string `json:"password" validate:"required,min=6,max=72"`
+		Password string `json:"password" validate:"required,min=8,max=72"`
 		Telepon  string `json:"telepon"`
 		Alamat   string `json:"alamat"`
 	}
@@ -58,8 +58,8 @@ func (h *Handler) TambahPelanggan(c fiber.Ctx) error {
 	}
 	x.Nama = strings.TrimSpace(x.Nama)
 	x.Email = strings.ToLower(strings.TrimSpace(x.Email))
-	if x.Nama == "" || x.Email == "" || len(x.Password) < 6 {
-		return response.InvalidField("pelanggan", "Nama, email, dan password minimal 6 karakter wajib diisi.")
+	if x.Nama == "" || x.Email == "" || len(x.Password) < 8 {
+		return response.InvalidField("pelanggan", "Nama, email, dan password minimal 8 karakter wajib diisi.")
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(x.Password), bcrypt.DefaultCost)
 	if err != nil {
@@ -230,36 +230,61 @@ func (h *Handler) UbahStatusBooking(c fiber.Ctx) error {
 		if x.Status == model.StatusSelesai {
 			return response.BadRequest("Selesaikan booking setelah riwayat perawatan dibuat.")
 		}
-		if x.Status == model.StatusDikonfirmasi {
-			var bentrok int64
-			if e = h.DB.Model(&model.Booking{}).Where("tanggal = ? AND waktu = ? AND status = ? AND id <> ?", b.Tanggal, b.Waktu, model.StatusDikonfirmasi, b.ID).Count(&bentrok).Error; e != nil {
-				return e
-			}
-			if bentrok > 0 {
-				return response.BadRequest("Jadwal bertabrakan dengan booking yang sudah dikonfirmasi. Tolak booking dan sertakan catatan atau pilih jadwal lain.")
+		catatan := ""
+		if x.Status == model.StatusDitolak {
+			catatan = strings.TrimSpace(x.CatatanPenolakan)
+			if catatan == "" {
+				return response.InvalidField("catatan_penolakan", "Catatan penolakan wajib diisi.")
 			}
 		}
 		uid := userID(c)
-		b.AdminID = &uid
-		b.Status = x.Status
-		if x.Status == model.StatusDitolak {
-			if strings.TrimSpace(x.CatatanPenolakan) == "" {
-				return response.InvalidField("catatan_penolakan", "Catatan penolakan wajib diisi.")
+		// Hitung bentrok dan tulis dalam satu transaksi; tulisan bersyarat agar dua
+		// admin yang mengonfirmasi dua booking di slot sama tidak lolos bersamaan.
+		e = h.DB.Transaction(func(tx *gorm.DB) error {
+			if x.Status == model.StatusDikonfirmasi {
+				var bentrok int64
+				if e := tx.Model(&model.Booking{}).Where("tanggal = ? AND waktu = ? AND status = ? AND id <> ?", b.Tanggal, b.Waktu, model.StatusDikonfirmasi, b.ID).Count(&bentrok).Error; e != nil {
+					return e
+				}
+				if bentrok > 0 {
+					return response.BadRequest("Jadwal bertabrakan dengan booking yang sudah dikonfirmasi. Tolak booking dan sertakan catatan atau pilih jadwal lain.")
+				}
 			}
-			b.CatatanPenolakan = strings.TrimSpace(x.CatatanPenolakan)
-		} else {
-			b.CatatanPenolakan = ""
+			res := tx.Model(&model.Booking{}).
+				Where("id = ? AND status IN ?", b.ID, []string{model.StatusMenunggu, model.StatusDikonfirmasi}).
+				Updates(map[string]any{"status": x.Status, "admin_id": uid, "catatan_penolakan": catatan})
+			if res.Error != nil {
+				return res.Error
+			}
+			if res.RowsAffected == 0 {
+				// 409: status sudah berubah oleh permintaan lain di antara baca dan tulis.
+				return response.New(fiber.StatusConflict, "Status booking baru saja berubah. Muat ulang halaman lalu coba lagi.")
+			}
+			return nil
+		})
+		if e != nil {
+			return e
 		}
 	} else {
 		if x.Status != model.StatusDibatalkan || !(b.Status == model.StatusMenunggu || b.Status == model.StatusDikonfirmasi) {
 			return response.Forbidden("Pelanggan hanya dapat membatalkan booking yang masih aktif.")
 		}
-		b.Status = model.StatusDibatalkan
+		// Tulisan bersyarat: batal gagal bila booking sudah final oleh permintaan lain.
+		res := h.DB.Model(&model.Booking{}).
+			Where("id = ? AND status IN ?", b.ID, []string{model.StatusMenunggu, model.StatusDikonfirmasi}).
+			Update("status", model.StatusDibatalkan)
+		if res.Error != nil {
+			return res.Error
+		}
+		if res.RowsAffected == 0 {
+			return response.New(fiber.StatusConflict, "Status booking baru saja berubah. Muat ulang halaman lalu coba lagi.")
+		}
 	}
-	if e = h.DB.Save(b).Error; e != nil {
+	fresh, e := h.allowedBooking(c, id)
+	if e != nil {
 		return e
 	}
-	return response.OK(c, "Status booking berhasil diperbarui.", b)
+	return response.OK(c, "Status booking berhasil diperbarui.", fresh)
 }
 func (h *Handler) ListRiwayatPetshop(c fiber.Ctx) error {
 	q := h.DB.Model(&model.Riwayat{})
@@ -267,7 +292,8 @@ func (h *Handler) ListRiwayatPetshop(c fiber.Ctx) error {
 		q = q.Where("id_hewan IN (?)", h.hewanMilikku(c))
 	}
 	if s := c.Query("q"); s != "" {
-		q = q.Joins("JOIN hewan ON hewan.id = riwayat_perawatan.id_hewan").Where("LOWER(hewan.nama_hewan) LIKE ?", "%"+strings.ToLower(s)+"%")
+		like := "%" + escapeLike(strings.ToLower(s)) + "%"
+		q = q.Joins("JOIN hewan ON hewan.id = riwayat_perawatan.id_hewan").Where("LOWER(hewan.nama_hewan) LIKE ? ESCAPE '\\'", like)
 	}
 	var rows []model.Riwayat
 	meta, e := paginate(c, q, &rows, func(d *gorm.DB) *gorm.DB {
@@ -467,8 +493,15 @@ func (h *Handler) HapusPelanggan(c fiber.Ctx) error {
 	if n > 0 || historyCount > 0 {
 		return response.BadRequest("Pelanggan memiliki transaksi atau riwayat perawatan sehingga tidak dapat dihapus.")
 	}
+	var foto []string
+	if e = h.DB.Model(&model.Hewan{}).Where("user_id = ? AND foto <> ''", id).Pluck("foto", &foto).Error; e != nil {
+		return e
+	}
 	if e = h.DB.Where("user_id = ?", id).Delete(&model.Hewan{}).Error; e != nil {
 		return e
+	}
+	for _, f := range foto {
+		h.hapusFile(f)
 	}
 	if e = h.DB.Where("id = ? AND role = ?", id, model.RolePelanggan).Delete(&model.User{}).Error; e != nil {
 		return e

@@ -18,7 +18,7 @@ import (
 type registerReq struct {
 	Nama     string `json:"nama" validate:"required,max=100"`
 	Email    string `json:"email" validate:"required,email,max=150"`
-	Password string `json:"password" validate:"required,min=6,max=72"`
+	Password string `json:"password" validate:"required,min=8,max=72"`
 	Telepon  string `json:"telepon" validate:"omitempty,max=30"`
 	Alamat   string `json:"alamat" validate:"omitempty,max=2000"`
 }
@@ -47,6 +47,10 @@ func (h *Handler) Register(c fiber.Ctx) error {
 	}
 	u := model.User{Nama: strings.TrimSpace(req.Nama), Email: email, Password: string(hash), Role: model.RolePelanggan, Telepon: strings.TrimSpace(req.Telepon), Alamat: strings.TrimSpace(req.Alamat)}
 	if err := h.DB.Create(&u).Error; err != nil {
+		// Balapan dengan registrasi lain: unique index menolak; laporkan 422, bukan 500.
+		if errors.Is(err, gorm.ErrDuplicatedKey) {
+			return response.InvalidField("email", "Email sudah terdaftar.")
+		}
 		return err
 	}
 	return response.Created(c, "Registrasi berhasil. Silakan login.", u)

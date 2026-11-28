@@ -24,8 +24,6 @@ func New(db *gorm.DB, cfg *config.Config) *Handler { return &Handler{DB: db, Cfg
 
 const (
 	layoutTanggal = "2006-01-02"
-	// Nilai enum jenis perawatan dipakai bersama oleh Jadwal dan Riwayat.
-	oneofPerawatan = "oneof='Mandi' 'Vaksinasi' 'Pemeriksaan Kesehatan' 'Potong Kuku' 'Lainnya'"
 )
 
 func parseID(c fiber.Ctx) (uint, error) {

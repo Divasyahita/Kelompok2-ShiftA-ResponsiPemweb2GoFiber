@@ -122,5 +122,5 @@ func OpenDB(cfg *Config) (*gorm.DB, error) {
 	default:
 		return nil, fmt.Errorf("DB_DRIVER tidak dikenal: %s", cfg.DBDriver)
 	}
-	return gorm.Open(dialector, &gorm.Config{Logger: logger.Default.LogMode(logger.Warn)})
+	return gorm.Open(dialector, &gorm.Config{Logger: logger.Default.LogMode(logger.Warn), TranslateError: true})
 }
