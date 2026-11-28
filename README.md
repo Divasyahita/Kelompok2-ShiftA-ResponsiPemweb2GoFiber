@@ -187,7 +187,7 @@ Aplikasi menyediakan akun demo melalui seeder apabila `SEED_DEMO=true`.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin Demo | `admin@petcare.local` | `AdminPetCare123!` |
+| Admin Demo | `Admin demo	admin-demo@petcare.local` | `DemoAdmin123` |
 | Pelanggan | Registrasi melalui halaman aplikasi | Password sesuai saat registrasi |
 | Pelanggan Demo | diva@gmail.com | kucing123 |
 
@@ -289,7 +289,7 @@ http://localhost:3000
 
 ### 7. Alternatif Menggunakan SQLite
 
-Untuk menjalankan aplikasi tanpa MySQL, ubah konfigurasi database menjadi:
+Untuk menjalankan aplikasi tanpa SQLite, ubah konfigurasi database menjadi:
 
 ```env
 DB_DRIVER=sqlite
