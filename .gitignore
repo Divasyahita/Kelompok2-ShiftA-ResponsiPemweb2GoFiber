@@ -1,0 +1,5 @@
+.env
+*.db
+uploads/*
+!uploads/.gitkeep
+bin/
