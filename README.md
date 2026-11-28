@@ -4,14 +4,14 @@
 
 ---
 
-## 📌 Informasi Kelompok
+## Informasi Kelompok
 
 - **Nomor Kelompok:** Kelompok 2
 - **Shift Praktikum:** Shift A
 
 ---
 
-## 👥 Anggota Kelompok
+## Anggota Kelompok
 
 | No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
 |---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@
 
 ---
 
-## 📖 Deskripsi Aplikasi
+## Deskripsi Aplikasi
 
 PetCare merupakan aplikasi web manajemen hewan peliharaan yang dirancang untuk membantu pengelolaan data hewan, jenis hewan, jadwal perawatan, serta riwayat perawatan dalam satu sistem.
 
@@ -32,7 +32,7 @@ Dengan adanya PetCare, proses pencatatan dan pengelolaan informasi perawatan hew
 
 ---
 
-## ⚙️ Penjelasan Teknis
+## Penjelasan Teknis
 
 ### 1. Teknologi (Tech Stack)
 
@@ -70,7 +70,7 @@ Relasi digunakan untuk menghubungkan pengguna dengan hewan peliharaan, serta men
 
 ---
 
-## 🚀 Panduan Instalasi Lokal
+## Panduan Instalasi Lokal
 
 ### 1. Persiapan
 
@@ -148,7 +148,7 @@ Saat pertama kali dijalankan, aplikasi akan membuat tabel secara otomatis, melak
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 Aplikasi PetCare menggunakan satu layanan yang menggabungkan backend Go Fiber dan frontend sehingga dapat dijalankan dalam satu deployment tanpa perlu memisahkan hosting frontend dan backend.
 
@@ -173,7 +173,7 @@ Pastikan folder penyimpanan foto menggunakan penyimpanan persisten agar file fot
 
 ---
 
-## 🎨 Tampilan & Aset
+## Tampilan & Aset
 
 - **Frontend:** `web/index.html`, `web/style.css`, dan `web/app.js`.
 - **Aset Ikon:** Ikon hewan 3D menggunakan Microsoft Fluent Emoji dengan lisensi MIT.
