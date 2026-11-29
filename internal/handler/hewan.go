@@ -29,7 +29,6 @@ type hewanReq struct {
 	Catatan      string   `json:"catatan" validate:"max=2000"`
 }
 
-// terapkan memvalidasi aturan bisnis lalu mengisi model.
 func (h *Handler) terapkanHewan(req *hewanReq, hw *model.Hewan) error {
 	lahir, err := parseTanggalPtr(req.TanggalLahir)
 	if err != nil {
@@ -157,7 +156,6 @@ func (h *Handler) UbahHewan(c fiber.Ctx) error {
 	return response.OK(c, "Hewan berhasil diperbarui.", hw)
 }
 
-// HapusHewan menghapus hewan beserta jadwal dan riwayatnya (cascade) dalam satu transaksi.
 func (h *Handler) HapusHewan(c fiber.Ctx) error {
 	id, err := parseID(c)
 	if err != nil {
@@ -183,8 +181,6 @@ func (h *Handler) HapusHewan(c fiber.Ctx) error {
 	h.hapusFile(hw.Foto)
 	return response.OK(c, "Data hewan berhasil dihapus.", nil)
 }
-
-// ---- Foto (JPG/PNG, maks 2 MB) ----
 
 const maxFoto = 2 << 20
 
@@ -216,7 +212,7 @@ func (h *Handler) UnggahFoto(c fiber.Ctx) error {
 		return err
 	}
 	defer f.Close()
-	// Tentukan tipe dari isi file, bukan dari nama/header yang bisa dipalsukan.
+
 	buf := make([]byte, 512)
 	nr, _ := io.ReadFull(f, buf)
 	var ext string

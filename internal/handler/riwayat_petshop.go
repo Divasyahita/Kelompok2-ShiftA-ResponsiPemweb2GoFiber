@@ -80,12 +80,6 @@ func (h *Handler) SimpanRiwayatPetshop(c fiber.Ctx) error {
 	h.DB.Preload("Hewan.Jenis").First(&r, r.ID)
 	return response.Created(c, "Riwayat perawatan berhasil disimpan.", r)
 }
-func ptrUint(v uint) *uint {
-	if v == 0 {
-		return nil
-	}
-	return &v
-}
 func (h *Handler) HapusRiwayatPetshop(c fiber.Ctx) error {
 	id, e := parseID(c)
 	if e != nil {
