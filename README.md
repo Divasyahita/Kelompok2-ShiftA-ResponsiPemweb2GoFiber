@@ -15,7 +15,7 @@
 
 | No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
 |---|---|---|---|---|---|---|
-| 1 | Lulu Waskito Adi | H1H024001 | Shift A | A | xxxxxxxxxxxxxxxxxxxxxx  | [YouTube/Drive](https://...) |
+| 1 | Lulu Waskito Adi | H1H024001 | Shift A | A | CRUD Jenis Hewan  | [YouTube](https://youtu.be/lC37YuAqml4?si=xTJn-YMoOlNRirJI) |
 | 2 | Ghozi Itmam Aldani | H1H024004 | [Isi Shift] | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
 | 3 | Diva Syahita Mawarni | H1H024015 | B | A | Mxxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
 | 4 | Nesa Dwi Cahyani | H1H024024 | Shift A | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
@@ -394,7 +394,7 @@ Aplikasi menggunakan ilustrasi 3D yang disesuaikan dengan jenis hewan dan layana
 
 | No | Nama Anggota | Link Video |
 |---|---|---|
-| 1 | Lulu Waskito Adi | [Link Video](https://...) |
+| 1 | Lulu Waskito Adi | [YouTube](https://youtu.be/lC37YuAqml4?si=xTJn-YMoOlNRirJI) |
 | 2 | Ghozi Itmam Aldani | [Link Video](https://...) |
 | 3 | Diva Syahita Mawarni | [Link Video](https://...) |
 | 4 | Nesa Dwi Cahyani | [Link Video](https://...) |
