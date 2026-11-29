@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Lulu Waskito Adi | H1H024001 | A | A | CRUD Jenis Hewan  | [YouTube](https://youtu.be/lC37YuAqml4?si=xTJn-YMoOlNRirJI) |
 | 2 | Ghozi Itmam Aldani | H1H024004 | C | A | CRUD Pelanggan dan layanan | [YouTube/Drive](https://...) |
-| 3 | Diva Syahita Mawarni | H1H024015 | B | A | Konfigurasi Dasar Aplikasi, Autentikasi & Otorisasi, CRUD Data Hewan| | [YouTube](https://youtu.be/GNktmqpAlgA?si=ffLLufm4nO8jJdin)) |
+| 3 | Diva Syahita Mawarni | H1H024015 | B | A | Konfigurasi Dasar Aplikasi, Autentikasi & Otorisasi, CRUD Data Hewan| [YouTube](https://youtu.be/GNktmqpAlgA?si=ffLLufm4nO8jJdin) |
 | 4 | Nesa Dwi Cahyani | H1H024024 |A | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
 
 **Kontribusi bersama:** Integrasi frontend dan backend, dashboard, pengujian aplikasi, serta deployment.
@@ -304,7 +304,7 @@ Aplikasi akan membuat tabel secara otomatis menggunakan GORM saat pertama kali d
 
 PetCare menggunakan satu layanan yang menggabungkan backend Go Fiber dan frontend HTML, CSS, serta JavaScript. Dengan demikian, frontend dan backend dapat dijalankan dalam satu deployment.
 
-**URL Deployment:** [Isi URL aplikasi setelah berhasil di-deploy]
+**URL Deployment:** [[http://aa2.athafa.cloud](http://aa2.athafa.cloud/)]
 
 Langkah deployment:
 
