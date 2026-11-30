@@ -18,7 +18,7 @@
 | 1 | Lulu Waskito Adi | H1H024001 | A | A | CRUD Jenis Hewan  | [YouTube](https://youtu.be/lC37YuAqml4?si=xTJn-YMoOlNRirJI) |
 | 2 | Ghozi Itmam Aldani | H1H024004 | C | A | CRUD Pelanggan dan layanan | [YouTube](https://youtu.be/g2JVyWrzpTY) |
 | 3 | Diva Syahita Mawarni | H1H024015 | B | A | Konfigurasi Dasar Aplikasi, Autentikasi & Otorisasi, CRUD Data Hewan| [YouTube](https://youtu.be/GNktmqpAlgA?si=ffLLufm4nO8jJdin) |
-| 4 | Nesa Dwi Cahyani | H1H024024 |A | A | xxxxxxxxxxxxxxxxxxxxxx | [YouTube/Drive](https://...) |
+| 4 | Nesa Dwi Cahyani | H1H024024 |A | A | Booking dan Riwayat Perawatan | [YouTube](https://youtu.be/bN5NcKPAHtw) |
 
 **Kontribusi bersama:** Integrasi frontend dan backend, dashboard, pengujian aplikasi, serta deployment.
 
